@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PrideCoin Demo</title>
+  <style>
+    :root{font-family:Inter,system-ui,sans-serif;color:#e9eef5;background:#0d1218}
+    body{margin:0}.wrap{max-width:1080px;margin:auto;padding:28px}
+    header{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:24px}
+    h1{margin:0;font-size:34px}p{color:#9eabb9}.badge{padding:8px 12px;border:1px solid #3b8c68;border-radius:999px;color:#8ee1b5}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.card,.feed{background:#151d27;border:1px solid #263443;border-radius:14px;padding:18px}
+    .name{font-weight:800}.dept,.meta{color:#8f9eae;font-size:13px}.balance{font-size:28px;font-weight:900;color:#83ddb0;margin-top:14px}
+    .feed{margin-top:20px}.row{display:grid;grid-template-columns:1fr auto;gap:8px;padding:13px 0;border-bottom:1px solid #263443}.row:last-child{border:0}
+    .amount{font-weight:900}.minus{color:#ff847d}.plus{color:#83ddb0}.voided{opacity:.58}.voided .amount{text-decoration:line-through}.voided .meta:after{content:" · ОТМЕНЕНО";color:#f7c66a;font-weight:800}
+    @media(max-width:560px){header{display:block}.badge{display:inline-block;margin-top:10px}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header><div><h1>PrideCoin Demo</h1><p>Баланс и журнал операций из локального demo state.</p></div><span class="badge" id="status">загрузка</span></header>
+  <section class="grid" id="people"></section>
+  <section class="feed"><h2>Операции</h2><div id="operations"></div></section>
+</div>
+<script>
+const statusBadge=document.getElementById("status");
+const peopleList=document.getElementById("people");
+const operationsList=document.getElementById("operations");
+const esc=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const active=op=>op.status!=="voided";
+const balance=(state,id)=>state.operations.filter(op=>active(op)&&op.employeeId===id).reduce((sum,op)=>sum+((op.type==="award"||op.type==="hunt_reward")?Number(op.amount||0):(op.type==="late"||op.type==="buy")?-Number(op.amount||0):0),0);
+async function render(){
+  const response=await fetch("/api/state",{cache:"no-store"});
+  if(!response.ok)throw new Error("state unavailable");
+  const state=await response.json();
+  peopleList.innerHTML=state.employees.filter(e=>e.active!==false).map(e=>'<article class="card"><div class="name">'+esc(e.name)+'</div><div class="dept">'+esc(e.dept||"")+'</div><div class="balance">'+balance(state,e.id)+' коинов</div></article>').join("");
+  const names=Object.fromEntries(state.employees.map(e=>[e.id,e.name]));
+  operationsList.innerHTML=state.operations.slice().sort((a,b)=>Number(b.ts||0)-Number(a.ts||0)).map(op=>{
+    const sign=(op.type==="award"||op.type==="hunt_reward")?"+":"−";
+    return '<div class="row '+(active(op)?"":"voided")+'"><div><div class="name">'+esc(names[op.employeeId]||"Demo")+'</div><div>'+esc(op.reason||op.type)+'</div><div class="meta">'+esc(op.by||"Demo system")+'</div></div><div class="amount '+(sign==="+"?"plus":"minus")+'">'+sign+Number(op.amount||0)+'</div></div>';
+  }).join("")||"<p>Операций пока нет.</p>";
+  statusBadge.textContent="demo online";
+}
+render().catch(error=>{statusBadge.textContent="ошибка";operationsList.innerHTML="<p>"+esc(error.message)+"</p>"});
+setInterval(render,5000);
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "typeId": 0,
+  "entityTypeId": 0,
+  "categoryId": 0,
+  "stages": {
+    "recorded": "DEMO_STAGE_RECORDED",
+    "disputed": "DEMO_STAGE_DISPUTED",
+    "approved": "DEMO_STAGE_APPROVED",
+    "cancelled": "DEMO_STAGE_CANCELLED"
+  },
+  "fields": {
+    "date": "demoDate",
+    "workshop": "demoWorkshop",
+    "employee": "demoEmployee",
+    "violation": "demoViolation",
+    "rule_item": "demoRuleItem",
+    "anticoins": "demoAnticoins",
+    "comment": "demoComment",
+    "photo": "demoPhoto",
+    "source": "demoSource",
+    "whole_shop": "demoWholeWorkshop"
+  },
+  "workshop_enum": {"AREA_A": "DEMO_AREA_A", "AREA_B": "DEMO_AREA_B"},
+  "violation_enum": {"LATE": "DEMO_LATE", "CLEAN_FAIL": "DEMO_CLEAN_FAIL", "CHECK_FAIL": "DEMO_CHECK_FAIL"}
+}

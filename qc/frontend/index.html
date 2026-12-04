@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Утренний обход · ПРАЙД</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="head-row">
+        <h1>Утренний обход</h1>
+        <span class="date" id="date-label"></span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+        <span class="progress-num" id="progress-num">…</span>
+      </div>
+      <div class="tabs">
+        <button class="tab active" id="tab-round" type="button">Обход</button>
+        <button class="tab" id="tab-stats" type="button">Статистика</button>
+      </div>
+    </header>
+
+    <main id="round-view"></main>
+
+    <div id="stats-wrap" class="hidden">
+      <div class="chips" id="stats-chips"></div>
+      <main id="stats-view"></main>
+    </div>
+  </div>
+
+  <div class="bottom-bar" id="finish-bar">
+    <div class="inner">
+      <button class="btn-primary" id="finish-btn" type="button" disabled>Завершить обход и отправить</button>
+    </div>
+  </div>
+
+  <div class="sheet-back" id="sheet-back">
+    <div class="sheet"><div class="sheet-inner" id="sheet-inner"></div></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

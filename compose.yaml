@@ -1,0 +1,48 @@
+services:
+  pridecoin:
+    build:
+      context: .
+      dockerfile: Dockerfile.pridecoin
+    environment:
+      PRAIDCOIN_DEMO: "1"
+      PRAIDCOIN_API_TOKEN: demo-token-change-me
+      PRAIDCOIN_STATE_FILE: /data/praidcoin-state.json
+      PRAIDCOIN_SEED_FILE: /app/demo_state.json
+      NO_PROXY: pridecoin,127.0.0.1,localhost
+      no_proxy: pridecoin,127.0.0.1,localhost
+    volumes:
+      - ./runtime:/data
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  qc:
+    build:
+      context: .
+      dockerfile: Dockerfile.qc
+    environment:
+      DEMO_MODE: "1"
+      DEMO_DATA_FILE: /data/demo-bitrix.json
+      QC_ROUNDS_DIR: /data/rounds
+      QC_PRIDECOIN: "1"
+      QC_PRIDECOIN_LATE: fixed
+      PRAIDCOIN_API_URL: http://pridecoin:8080
+      PRAIDCOIN_API_TOKEN: demo-token-change-me
+      NO_PROXY: pridecoin,127.0.0.1,localhost
+      no_proxy: pridecoin,127.0.0.1,localhost
+    volumes:
+      - ./runtime:/data
+    ports:
+      - "8722:8722"
+    depends_on:
+      pridecoin:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8722/api/health', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 10

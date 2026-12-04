@@ -1,0 +1,11 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+runtime/*
+!runtime/.gitkeep
+qc/data/rounds/*.json
+!qc/data/rounds/.gitkeep
+
+# local denylist for scripts/check_public_tree.py
+scripts/public-denylist.txt

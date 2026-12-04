@@ -1,0 +1,24 @@
+{
+  "violations": {
+    "LATE": {"label": "Опоздание", "anticoins": 100, "target": "employee"},
+    "CLEAN_FAIL": {"label": "Уборка не выполнена", "anticoins": 100, "target": "responsible"},
+    "CHECK_FAIL": {"label": "Пункт регламента не выполнен", "anticoins": 100, "target": "responsible"}
+  },
+  "workshops": [
+    {
+      "code": "AREA_A", "name": "Участок А", "dept_id": 9001, "head_id": null,
+      "checks": [
+        {"id": "clean", "title": "Уборка рабочей зоны", "hint": "Рабочая зона чистая", "violations": ["CLEAN_FAIL"], "multi": true, "scope": "person"},
+        {"id": "equipment", "title": "Обслуживание оборудования", "hint": "Оборудование обслужено", "violations": ["CHECK_FAIL"], "multi": true, "scope": "person", "days": [5], "units": {"count": 2, "noun": "единиц"}}
+      ]
+    },
+    {
+      "code": "AREA_B", "name": "Участок Б", "dept_id": 9002, "head_id": null,
+      "checks": [
+        {"id": "late", "title": "Начало смены", "hint": "Смена началась вовремя", "violations": ["LATE"], "multi": true, "scope": "person"},
+        {"id": "clean", "title": "Уборка рабочей зоны", "hint": "Рабочая зона чистая", "violations": ["CLEAN_FAIL"], "multi": true, "scope": "person"}
+      ]
+    }
+  ],
+  "production_head_id": null
+}

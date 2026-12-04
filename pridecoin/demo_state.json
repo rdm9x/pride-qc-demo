@@ -1,0 +1,14 @@
+{
+  "employees": [
+    {"id": "employee-alpha", "bitrixId": "900001", "name": "Сотрудник Альфа", "dept": "Участок А", "position": "Оператор", "active": true},
+    {"id": "employee-beta", "bitrixId": "900002", "name": "Сотрудник Бета", "dept": "Участок А", "position": "Мастер", "active": true},
+    {"id": "employee-gamma", "bitrixId": "900003", "name": "Сотрудник Гамма", "dept": "Участок Б", "position": "Оператор", "active": true}
+  ],
+  "operations": [
+    {"id": "demo-award-alpha", "clientOpId": "demo-seed-award-alpha", "type": "award", "employeeId": "employee-alpha", "amount": 1000, "reason": "Демонстрационное начальное начисление", "by": "Demo system", "source": "demo", "ts": 0},
+    {"id": "demo-award-beta", "clientOpId": "demo-seed-award-beta", "type": "award", "employeeId": "employee-beta", "amount": 1000, "reason": "Демонстрационное начальное начисление", "by": "Demo system", "source": "demo", "ts": 0},
+    {"id": "demo-award-gamma", "clientOpId": "demo-seed-award-gamma", "type": "award", "employeeId": "employee-gamma", "amount": 1000, "reason": "Демонстрационное начальное начисление", "by": "Demo system", "source": "demo", "ts": 0}
+  ],
+  "deductions": [],
+  "customAwardRules": []
+}

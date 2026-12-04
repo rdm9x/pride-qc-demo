@@ -1,0 +1,7 @@
+FROM python:3.12-slim
+WORKDIR /app
+COPY pridecoin/praidcoin_server.py .
+COPY pridecoin/index.html .
+COPY pridecoin/demo_state.json .
+EXPOSE 8080
+CMD ["python3", "praidcoin_server.py"]

@@ -1,0 +1,7 @@
+{
+  "users": [
+    {"ID": "900001", "NAME": "Альфа", "LAST_NAME": "Сотрудник", "WORK_POSITION": "Оператор", "UF_DEPARTMENT": [9001]},
+    {"ID": "900002", "NAME": "Бета", "LAST_NAME": "Сотрудник", "WORK_POSITION": "Мастер", "UF_DEPARTMENT": [9001]},
+    {"ID": "900003", "NAME": "Гамма", "LAST_NAME": "Сотрудник", "WORK_POSITION": "Оператор", "UF_DEPARTMENT": [9002]}
+  ]
+}
